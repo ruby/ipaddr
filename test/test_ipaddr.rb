@@ -573,6 +573,12 @@ class TC_Operator < Test::Unit::TestCase
     assert_raise(IPAddr::InvalidPrefixError) {@a.mask("ffff:1::")}
     assert_raise(IPAddr::InvalidAddressError) {a.mask("255.255.255.0/8")}
     assert_raise(IPAddr::InvalidAddressError) {@a.mask("ffff:ffff::/16")}
+    [0.1, 1.2, 11.3, [], nil].each do |mask|
+      assert_raise(IPAddr::InvalidPrefixError) { a.mask(mask) }
+      assert_raise(IPAddr::InvalidPrefixError) { @a.mask(mask) }
+    end
+    err = assert_raise(IPAddr::InvalidPrefixError) { a.mask(0.1) }
+    assert_equal("invalid mask 0.1", err.message)
   end
 
   def test_include?

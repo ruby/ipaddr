@@ -195,6 +195,8 @@ class IPAddr
 
   # Returns a new ipaddr built by masking IP address with the given
   # prefixlen/netmask. (e.g. 8, 64, "255.255.255.0", etc.)
+  # +prefixlen+ must be an Integer, or a String that is a prefix length
+  # or a netmask. Any other object raises IPAddr::InvalidPrefixError.
   def mask(prefixlen)
     return self.clone.mask!(prefixlen)
   end
@@ -733,6 +735,9 @@ class IPAddr
         return self
       end
     else
+      unless mask.is_a?(Integer)
+        raise InvalidPrefixError, "invalid mask #{mask}"
+      end
       prefixlen = mask
     end
     case @family
