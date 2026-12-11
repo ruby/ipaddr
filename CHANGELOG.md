@@ -1,3 +1,14 @@
+1.3.2
+-----
+
+- Preserve clone hooks for unfrozen IPAddr [\#155](https://github.com/ruby/ipaddr/pull/155) ([knu](https://github.com/knu))
+- Fix FrozenError when a frozen IPAddr returns a new address [\#153](https://github.com/ruby/ipaddr/pull/153) ([bardrop](https://github.com/bardrop))
+- Reject zone IDs in netmask strings [\#150](https://github.com/ruby/ipaddr/pull/150) ([mokshupadhyay](https://github.com/mokshupadhyay))
+- Reject a netmask that has its own prefix length [\#146](https://github.com/ruby/ipaddr/pull/146) ([bardrop](https://github.com/bardrop))
+- Add IPAddr.netmask to build a netmask string from a prefix length and address family [\#117](https://github.com/ruby/ipaddr/pull/117) ([PharaohKJ](https://github.com/PharaohKJ))
+- Avoid quadratic backtracking in numeric prefix validation [\#140](https://github.com/ruby/ipaddr/pull/140) ([imoshkinlocal](https://github.com/imoshkinlocal))
+- Drop the zone ID when IPAddr#native returns an IPv4 address [\#142](https://github.com/ruby/ipaddr/pull/142) ([bardrop](https://github.com/bardrop))
+
 1.3.1
 -----
 
