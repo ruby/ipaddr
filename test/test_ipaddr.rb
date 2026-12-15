@@ -915,6 +915,8 @@ class TC_Operator < Test::Unit::TestCase
     assert_equal(true , IPAddr.new('2001:1::2').globally_reachable?)
     # 2001:1::3/128 DNS-SD Service Registration Protocol Anycast: True
     assert_equal(true , IPAddr.new('2001:1::3').globally_reachable?)
+    # 2001:1::2/127 is 2001:1::2 and 2001:1::3, both True, inside 2001::/23: False
+    assert_equal(true , IPAddr.new('2001:1::2/127').globally_reachable?)
     # 2001:2::/48 Benchmarking: False
     assert_equal(false, IPAddr.new('2001:2::/48').globally_reachable?)
     assert_equal(false, IPAddr.new('2001:2::').globally_reachable?)
@@ -933,6 +935,8 @@ class TC_Operator < Test::Unit::TestCase
     assert_equal(true , IPAddr.new('2001:2f:ffff:ffff:ffff:ffff:ffff:ffff').globally_reachable?)
     # 2001:30::/28 Drone Remote ID Protocol Entity Tags (DETs) Prefix: True
     assert_equal(true , IPAddr.new('2001:30::/28').globally_reachable?)
+    # 2001:20::/27 is exactly 2001:20::/28 and 2001:30::/28, both True
+    assert_equal(true , IPAddr.new('2001:20::/27').globally_reachable?)
     assert_equal(true , IPAddr.new('2001:30::').globally_reachable?)
     assert_equal(true , IPAddr.new('2001:3f:ffff:ffff:ffff:ffff:ffff:ffff').globally_reachable?)
     # 2001:db8::/32 Documentation: False

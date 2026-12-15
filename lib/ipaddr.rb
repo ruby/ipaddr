@@ -545,6 +545,7 @@ class IPAddr
 
   def _globally_reachable?(table, addr, prefixlen, bits) # :nodoc:
     reachable = true
+    inner_reachable = false
     longest = -1
     table.each do |network, length, value|
       if length <= prefixlen
@@ -553,12 +554,17 @@ class IPAddr
           reachable = value
           longest = length
         end
-      elsif !value && network >> (bits - prefixlen) == addr >> (bits - prefixlen)
-        # A block inside this network that is not globally reachable.
-        return false
+      elsif network >> (bits - prefixlen) == addr >> (bits - prefixlen)
+        # A block inside this network.
+        return false unless value
+        inner_reachable = true
       end
     end
-    reachable
+    return reachable if reachable || !inner_reachable
+    # Reachable blocks inside an unreachable one: check each half.
+    half = prefixlen + 1
+    _globally_reachable?(table, addr, half, bits) &&
+      _globally_reachable?(table, addr | (1 << (bits - half)), half, bits)
   end
 
   private :_globally_reachable?
