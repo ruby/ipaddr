@@ -732,8 +732,10 @@ class IPAddr
         @addr &= @mask_addr
         return self
       end
-    else
+    when Integer
       prefixlen = mask
+    else
+      raise InvalidPrefixError, "prefix must be an integer or a string: #{mask.inspect}"
     end
     case @family
     when Socket::AF_INET

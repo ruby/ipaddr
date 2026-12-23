@@ -592,6 +592,13 @@ class TC_Operator < Test::Unit::TestCase
     assert_raise(IPAddr::InvalidAddressError) {a.mask("[255.255.255.0]")}
   end
 
+  def test_mask_with_invalid_type
+    [0.1, 11.3, 24.0, nil, [], :"24"].each do |mask|
+      assert_raise(IPAddr::InvalidPrefixError) {IPAddr.new("192.168.2.1").mask(mask)}
+      assert_raise(IPAddr::InvalidPrefixError) {@a.mask(mask)}
+    end
+  end
+
   def test_include?
     assert_equal(true, @a.include?(IPAddr.new("3ffe:505:2::")))
     assert_equal(true, @a.include?(IPAddr.new("3ffe:505:2::1")))
