@@ -329,8 +329,7 @@ class IPAddr
   def hton
     case @family
     when Socket::AF_INET, Socket::AF_INET6
-      value = to_hex
-      return [value].pack("H#{value.length}")
+      return [to_hex].pack("H*")
     else
       raise AddressFamilyError, "unsupported address family"
     end
