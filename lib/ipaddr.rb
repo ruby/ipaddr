@@ -932,7 +932,10 @@ class IPAddr
         (addr >> (24 - 8 * i)) & 0xff
       }.join('.')
     when Socket::AF_INET6
-      return (("%.32x" % addr).gsub!(/.{4}(?!$)/, '\&:'))
+      str = "%.32x" % addr
+      # Insert from the right so each group still starts at a multiple of four.
+      7.downto(1) { |i| str.insert(i * 4, ':') }
+      return str
     else
       raise AddressFamilyError, "unsupported address family"
     end
