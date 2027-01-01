@@ -913,6 +913,10 @@ class TC_Operator < Test::Unit::TestCase
     assert_equal(true, IPAddr.new('ff02::/16').link_local_multicast?)
     assert_equal(false, IPAddr.new('ff02::/15').link_local_multicast?)
 
+    # The flags do not change the scope
+    assert_equal(true, IPAddr.new('ff12::1').link_local_multicast?)
+    assert_equal(true, IPAddr.new('ff32::1').link_local_multicast?)
+
     assert_equal(false, IPAddr.new('ff00::').link_local_multicast?)
     assert_equal(false, IPAddr.new('ff03::1').link_local_multicast?)
     assert_equal(false, IPAddr.new('ff03::/16').link_local_multicast?)

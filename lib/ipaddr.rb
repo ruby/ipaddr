@@ -442,7 +442,8 @@ class IPAddr
   end
 
   # Returns true if the ipaddr is a link-local multicast address. IPv4
-  # addresses in 224.0.0.0/24 and link-local IPv6 Multicast Addresses in ff02::/16
+  # addresses in 224.0.0.0/24 and IPv6 multicast addresses with link-local scope
+  # as defined in RFC 4291 (ff02::/16, ff12::/16, etc.; any flags are allowed)
   # are considered link-local multicast. Link-local multicast IPv4 addresses in the
   # IPv4-mapped IPv6 address range are also considered link-local multicast.
   def link_local_multicast?
@@ -450,7 +451,7 @@ class IPAddr
     when Socket::AF_INET
       (@addr & 0xffffff00 == 0xe0000000) && prefix >= 24 # 224.0.0.0/24 Local Network Control Block
     when Socket::AF_INET6
-      (@addr & 0xffff_0000_0000_0000_0000_0000_0000_0000 == 0xff02_0000_0000_0000_0000_0000_0000_0000) && prefix >= 16 || # ff02::/16
+      (@addr & 0xff0f_0000_0000_0000_0000_0000_0000_0000 == 0xff02_0000_0000_0000_0000_0000_0000_0000) && prefix >= 16 || # ffX2::/16 (X: flags)
         (@addr >> 32 == 0xffff && (
           (@addr & 0xffffff00 == 0xe0000000) && prefix >= 120 # ::ffff:224.0.0.0/120 (224.0.0.0/24)
         ))
